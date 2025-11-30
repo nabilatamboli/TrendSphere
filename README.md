@@ -1,49 +1,149 @@
-# Personalized News Aggregator (Flask)
+# 🌐 TrendSphere — Personalized News Aggregator  
+*A Flask-powered news platform with real-time API integration and a personalized recommendation engine.*
 
-A Flask-based personalized news aggregator with authentication, news API fetchers (NewsAPI + GNews), a simple ML classification pipeline (TF-IDF + Logistic Regression), and a content-based recommender.
+TrendSphere is a modern, responsive web application that aggregates news articles from external APIs and delivers a personalized “For You” feed using user preferences, likes, and category patterns.  
+Designed with a clean, Pocket-style UI, TrendSphere offers an engaging and intelligent reading experience.
 
-## Features
-- User registration and login (username/email + bcrypt + Flask-Session)
-- SQLite by default; override `SQLALCHEMY_DATABASE_URI` for Postgres/MySQL
-- News fetching via NewsAPI and GNews (API keys required)
-- TF-IDF + Logistic Regression classifier with optional sentence-transformers
-- Content-based recommendation with category boosting
-- Dockerfile and GitHub Actions CI
+---
 
-## Quickstart
+## 🚀 Features
+
+### 🔐 **User Authentication**
+- Secure Login & Registration  
+- Password hashing using Flask-Bcrypt  
+- User sessions handled securely  
+
+### 📰 **News Aggregation**
+- Fetches real-time articles from external APIs (NewsAPI/GNews)  
+- Stores title, description, image, category, source, and timestamp  
+- Category-wise browsing: Tech, Business, Sports, Science, etc.  
+
+### 🤖 **Personalized Recommendation Engine**
+- Like-based scoring  
+- Category preference learning  
+- Lightweight ML-inspired similarity  
+- Cold-start recommendations for new users  
+
+### 📊 **Dashboard**
+- Personalized For You feed  
+- Trending + Latest news  
+- Category dropdown filter  
+- Save/Unsave articles  
+- Responsive grid layout  
+
+### ❤️ **Liked Articles Page**
+- Displays all saved articles  
+- Improves personalization over time  
+
+### 🖥 **UI/UX**
+- Pocket-style article cards  
+- Clean, readable typography  
+- Custom category dropdown  
+- Fully responsive (desktop/tablet/mobile)
+
+---
+
+## 🛠 Tech Stack
+
+### **Frontend**
+- HTML, CSS  
+- Bootstrap 5  
+- Responsive UI components  
+
+### **Backend**
+- Python  
+- Flask (App Factory Pattern)  
+- SQLAlchemy ORM  
+- Flask-Session  
+- Flask-Bcrypt  
+
+### **APIs**
+- NewsAPI / GNews  
+
+### **Database Models**
+- User  
+- Article  
+- UserLikes  
+- CategoryPreferences  
+
+---
+
+## 📁 Project Structure
+
+```
+
+TrendSphere/
+│── app/
+│   ├── auth/
+│   ├── dashboard/
+│   ├── news/
+│   ├── recommender/
+│   ├── templates/
+│   ├── static/
+│   ├── models.py
+│   ├── extensions.py
+│   └── **init**.py
+│── venv/
+│── run.py
+│── requirements.txt
+│── README.md
+│── .gitignore
+
+````
+
+---
+
+## 🔧 Installation & Setup
+
+### 1️⃣ Clone the repository  
+```bash
+git clone https://github.com/YOUR-USERNAME/TrendSphere.git
+cd TrendSphere
+````
+
+### 2️⃣ Create virtual environment
 
 ```bash
-# 1. (Recommended) create and activate a virtualenv
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\\Scripts\\activate
+python -m venv venv
+```
 
-# 2. Install dependencies and initialize DB
-python -m scripts.setup
+### 3️⃣ Activate environment
 
-# 3. Train the toy ML model
-python -m scripts.train_model
+**Windows**
 
-# 4. (Optional) Seed the database with real articles
-# Make sure you have NEWSAPI_KEY and GNEWS_KEY configured (see .env.example)
-python -m scripts.seed_db
+```bash
+venv\Scripts\activate
+```
 
-# 5. Run the app
+**Mac/Linux**
+
+```bash
+source venv/bin/activate
+```
+
+### 4️⃣ Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5️⃣ Run the app
+
+```bash
 python run.py
-```
 
-The app will be available at `http://127.0.0.1:5000/`.
+## 📌 Future Enhancements
 
-## Configuration
+* JWT-based API version
+* Dark mode UI
+* User-based category weighting with ML
+* Infinite scroll
+* Multi-language news support
 
-Copy `.env.example` to `.env` and adjust values as needed. Key settings:
-- `SQLALCHEMY_DATABASE_URI` — set to a Postgres/MySQL URI for production
-- `NEWSAPI_KEY`, `GNEWS_KEY` — API keys for the news providers
-- `USE_SENTENCE_TRANSFORMERS=1` to enable sentence-transformers (if installed)
+---
 
-## Tests
+## 🙌 Acknowledgment
 
-Run tests with:
+This project was built as part of my MCA academic work. It helped me deepen my understanding of Flask, backend design, APIs, and personalization logic.
 
-```bash
-pytest
-```
+
