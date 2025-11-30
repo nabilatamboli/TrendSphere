@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Liked Articles{% endblock %}
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="mb-2">
+  <h2 class="section-title" style="font-family:'Newsreader', serif; font-weight:700;">
+    Saved / Liked Articles
+  </h2>
+
+  <p class="text-muted" style="font-size: 0.95rem;">
+    You have saved <strong>{{ like_count }}</strong> articles.
+  </p>
+</div>
+
+
+<!-- ARTICLE GRID -->
+<div class="row g-4">
+  {% for article in articles %}
+  <div class="col-md-4 col-sm-6">
+
+    <div class="pocket-card">
+
+      <!-- IMAGE -->
+      {% if article.image_url %}
+      <div class="pocket-img">
+        <img src="{{ article.image_url }}" onerror="this.style.display='none'">
+      </div>
+      {% endif %}
+
+      <!-- CONTENT -->
+      <div class="pocket-body d-flex flex-column">
+
+        <div class="pocket-title">
+          <a href="{{ article.url }}" target="_blank">
+            {{ article.title }}
+          </a>
+        </div>
+
+        {% if article.description %}
+        <div class="pocket-desc">
+          {{ article.description[:150] }}...
+        </div>
+        {% endif %}
+
+        <!-- FOOTER -->
+        <div class="mt-auto d-flex justify-content-between align-items-center">
+
+          <span class="pocket-source">
+            {{ article.source or "Unknown" }}
+          </span>
+
+          <!-- UNSAVE BUTTON -->
+          <form method="post"
+                action="{{ url_for('dashboard.like_article', article_id=article.id) }}">
+            <button class="save-btn active" type="submit">
+              Saved
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

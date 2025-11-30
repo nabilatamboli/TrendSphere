@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>{% block title %}Personalized News{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:wght@500;600;700&display=swap"
+        rel="stylesheet"/>
+
+  <style>
+
+    /*************************
+      GLOBAL THEME
+    **************************/
+    body {
+      background: #fafafb;
+      font-family: "Inter", sans-serif;
+      color: #1f1f1f;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a:hover {
+      opacity: 0.85;
+    }
+
+    main.container {
+    max-width: 1180px;
+    padding: 10px 0;   /* reduced space */
+   }
+
+    /* Crimson Accent */
+    :root {
+      --accent: #B22B2B;
+    }
+
+
+    /*************************
+      NAVBAR – Editorial Style
+    **************************/
+    .navbar-mag {
+      background: #ffffff;
+      border-bottom: 1px solid #e6e7eb;
+      padding-block: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .navbar-mag .navbar-brand {
+      font-family: "Newsreader", serif;
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: #111 !important;
+      letter-spacing: 0.3px;
+    }
+
+    .navbar-mag .nav-link {
+      font-weight: 500;
+      font-size: 0.96rem;
+      margin-left: 14px;
+      color: #444 !important;
+    }
+
+    .navbar-mag .nav-link.active {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 5px;
+      color: var(--accent) !important;
+    }
+
+
+
+    /*************************
+      CATEGORY DROPDOWN
+    **************************/
+   /* FILTER BAR WRAPPER */
+.filter-wrapper {
+  margin-top: -10px;
+}
+
+/* Individual filter chip */
+.filter-chip {
+  padding: 8px 18px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid #d0d3d8;
+  color: #374151;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.filter-chip:hover {
+  background: #f3f4f6;
+}
+
+.filter-chip.active {
+  background: #111827;
+  color: #ffffff !important;
+  border-color: #111827;
+}
+
+/* NEW CUSTOM DROPDOWN */
+.dropdown-menu-custom {
+  display: none;
+  position: absolute;
+  top: 115%;
+  left: 0;
+  width: 200px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.10);
+  padding: 8px 0;
+  z-index: 999;
+}
+
+.dropdown-menu-custom a {
+  display: block;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.dropdown-menu-custom a:hover {
+  background: #f3f4f6;
+}
+
+/* Rounded dropdown button arrow styling */
+.filter-chip.dropdown-toggle::after {
+  margin-left: 8px;
+}
+
+    /*************************
+      AUTH CARD (Login/Register)
+    **************************/
+    .auth-card {
+      background: #ffffff;
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #e2e3e8;
+      box-shadow: 0px 4px 22px rgba(0,0,0,0.06);
+    }
+
+    .auth-title {
+      font-family: "Newsreader", serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 22px;
+      color: #111;
+    }
+
+    .auth-input {
+      border-radius: 8px;
+      border: 1px solid #cbd1d8;
+      padding: 10px 12px;
+      width: 100%;
+    }
+
+    .auth-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      width: 100%;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .auth-btn:hover {
+      background: #921f1f;
+    }
+
+
+
+    /*************************
+      EDITORIAL CARD – Pocket Style
+    **************************/
+    .pocket-card {
+      background: #ffffff;
+      border: 1px solid #e2e5e9;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0px 4px 18px rgba(0,0,0,0.05);
+      transition: 0.25s ease;
+    }
+
+    .pocket-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0px 10px 28px rgba(0,0,0,0.12);
+    }
+
+    .pocket-img img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .pocket-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pocket-title {
+      font-family: "Newsreader", serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #111;
+      line-height: 1.3;
+    }
+
+    .pocket-desc {
+      font-size: 0.9rem;
+      color: #6b7280;
+      height: 52px;
+      overflow: hidden;
+    }
+
+    .pocket-source {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .save-btn {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 6px 14px;
+      border-radius: 18px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.3s;
+    }
+
+    .save-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+
+    /*************************
+        RESPONSIVE
+    **************************/
+    @media (max-width: 768px) {
+      .navbar-mag .nav-link {
+        margin-left: 0;
+      }
+      .pocket-img img {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-mag sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand" href="{{ url_for('dashboard.index') }}">
+      TrendSphere
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+
+        {% if session.get('user_id') %}
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint=='dashboard.index' %}active{% endif %}"
+             href="{{ url_for('dashboard.index') }}">
+            Dashboard
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint=='dashboard.likes' %}active{% endif %}"
+             href="{{ url_for('dashboard.likes') }}">
+            Liked Articles
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.blueprint=='news' %}active{% endif %}"
+             href="{{ url_for('news.list_articles') }}">
+            All News
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a>
+        </li>
+
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('auth.login') }}">Login</a>
+        </li>
+        {% endif %}
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+
+<!-- FLASH MESSAGES -->
+<div class="container mt-3">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+</div>
+
+
+
+<!-- MAIN CONTENT -->
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+
+
+
+<script>
+document.addEventListener("click", function(e){
+  const toggle = document.getElementById("categoryToggleCustom");
+  const menu = document.getElementById("categoryMenuCustom");
+
+  if (!toggle || !menu) return;
+
+  if (toggle.contains(e.target)) {
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    return;
+  }
+
+  if (!menu.contains(e.target)) {
+    menu.style.display = "none";
+  }
+});
+</script>
+
+
+</body>
+</html>

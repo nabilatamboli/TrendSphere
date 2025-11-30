@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center mt-2">
+  <div class="col-md-5 col-sm-10">
+
+    <div class="auth-card">
+
+      <h3 class="auth-title text-center">
+        Create Your Account
+      </h3>
+
+      <form method="post">
+
+        <!-- Username -->
+        <label class="auth-label">Username</label>
+        <input type="text"
+               name="username"
+               class="auth-input mb-3"
+               required>
+
+        <!-- Email -->
+        <label class="auth-label">Email</label>
+        <input type="email"
+               name="email"
+               class="auth-input mb-3"
+               required>
+
+        <!-- Password -->
+        <label class="auth-label">Password</label>
+        <input type="password"
+               name="password"
+               class="auth-input mb-4"
+               required>
+
+        <!-- Submit -->
+        <button class="auth-btn w-100" type="submit">
+          Register
+        </button>
+
+        <!-- Bottom link -->
+        <p class="text-center mt-3 mb-0" style="font-size:0.9rem; color:#6b7280;">
+          Already have an account?
+          <a href="{{ url_for('auth.login') }}">Login</a>
+        </p>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
